@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Clientes</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 12px;
+}
+
+h2, h3 {
+    text-align: center;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+    margin-top: 6px;
+}
+
+.btn-add { background: #2e86de; color: white; }
+.btn-calc { background: #27ae60; color: white; }
+.btn-clear { background: #c0392b; color: white; }
+
+.resultado p {
+    background: #ecf0f1;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Simulador de Clientes</h2>
+
+<div class="card">
+    <h3>Clientes</h3>
+    <div id="clientes"></div>
+    <button class="btn-add" onclick="adicionarCliente()">Adicionar Cliente</button>
+</div>
+
+<div class="card">
+    <h3>Dados Gerais</h3>
+    <input type="number" id="entrada" placeholder="Valor da entrada total">
+    <input type="number" id="parcelas" placeholder="Quantidade de parcelas">
+    <input type="number" id="valorParcela" placeholder="Valor da parcela total">
+</div>
+
+<div class="card">
+    <button class="btn-calc" onclick="calcular()">Calcular</button>
+    <button class="btn-clear" onclick="limpar()">Limpar Tudo</button>
+</div>
+
+<div class="card resultado" id="resultado"></div>
+
+<script>
+let totalClientes = 0;
+
+function adicionarCliente() {
+    if (totalClientes >= 10) {
+        alert("Máximo de 10 clientes");
+        return;
+    }
+    totalClientes++;
+    const div = document.createElement("div");
+    div.innerHTML = `
+        <input type="text" placeholder="Nome do cliente" class="nome">
+        <input type="number" placeholder="Valor contratado" class="valor">
+    `;
+    document.getElementById("clientes").appendChild(div);
+}
+
+function calcular() {
+    const nomes = document.querySelectorAll(".nome");
+    const valores = document.querySelectorAll(".valor");
+
+    let total = 0;
+    valores.forEach(v => total += Number(v.value));
+
+    const entrada = Number(document.getElementById("entrada").value);
+    const parcelas = Number(document.getElementById("parcelas").value);
+    const valorParcela = Number(document.getElementById("valorParcela").value);
+
+    let resultado = `<h3>Resultado</h3>`;
+
+    for (let i = 0; i < valores.length; i++) {
+        const percentual = valores[i].value / total;
+        resultado += `
+            <p>
+            <strong>${nomes[i].value}</strong><br>
+            Percentual: ${(percentual * 100).toFixed(2)}%<br>
+            Entrada: R$ ${(entrada * percentual).toFixed(2)}<br>
+            Parcela (${parcelas}x): R$ ${(valorParcela * percentual).toFixed(2)}
+            </p>
+        `;
+    }
+
+    document.getElementById("resultado").innerHTML = resultado;
+}
+
+function limpar() {
+    document.getElementById("clientes").innerHTML = "";
+    document.getElementById("resultado").innerHTML = "";
+    document.getElementById("entrada").value = "";
+    document.getElementById("parcelas").value = "";
+    document.getElementById("valorParcela").value = "";
+    totalClientes = 0;
+}
+</script>
+
+</body>
+</html>
